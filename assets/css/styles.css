@@ -473,25 +473,35 @@ a {
   margin-right: auto;
 }
 
-.intro,
+.intro {
+  padding-top: 45px;
+  padding-bottom: 35px;
+}
+
 .services {
-  padding-top: 90px;
-  padding-bottom: 90px;
+  padding-top: 35px;
+  padding-bottom: 60px;
+}
+
+.why-section {
+  padding: 55px 0;
 }
 
 .why-inner {
-  padding-top: 90px;
-  padding-bottom: 90px;
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .cta-section {
-  padding-top: 75px;
-  padding-bottom: 75px;
+  padding-top: 40px;
+  padding-bottom: 55px;
 }
 
 .intro-grid,
 .section-heading {
-  gap: 55px;
+  gap: 45px;
 }
 
 /* SERVICES */
@@ -499,6 +509,59 @@ a {
   display: grid;
   grid-template-columns: repeat(4,1fr);
   gap: 20px;
+}
+
+/* SECTION TITLES AND LABELS */
+
+.section-kicker {
+  display: block;
+  width: 100%;
+  border-top: 1px solid #3b423e;
+  padding-top: 13px;
+  margin-bottom: 22px;
+  color: var(--green);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.intro h2,
+.services h2,
+.why-copy h2,
+.cta-panel h2 {
+  color: var(--green);
+  font-family: var(--display);
+  font-size: clamp(36px, 4.2vw, 53px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.intro h2 span,
+.services h2 span,
+.why-copy h2 span,
+.cta-panel h2 span {
+  color: var(--green);
+}
+
+.intro-grid > p,
+.section-heading > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.intro-grid > p {
+  max-width: 480px;
+  margin: 0;
+}
+
+.section-heading > p {
+  max-width: 430px;
+  margin: 0 0 5px;
 }
 
 .service-card {
@@ -1078,7 +1141,7 @@ form textarea {
 /* TABLET */
 @media (max-width: 1050px) {
   .service-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .about {
@@ -1145,22 +1208,24 @@ form textarea {
     padding: 155px var(--page-margin) 90px;
   }
 
-  .intro,
-  .services {
-    padding-top: 70px;
-    padding-bottom: 70px;
-  }
+.intro {
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
 
-  .why-inner {
-    padding-top: 70px;
-    padding-bottom: 70px;
-  }
+.services {
+  padding-top: 30px;
+  padding-bottom: 45px;
+}
 
-  .intro-grid,
-  .section-heading {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+.why-section {
+  padding: 45px 0;
+}
+
+.why-inner {
+  padding: 0;
+  width: 86%;
+}
 
   .site-footer {
     grid-template-columns: 1fr auto;
@@ -1211,30 +1276,50 @@ form textarea {
     max-width: 100%;
   }
 
-  .intro,
-  .services {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
+.intro {
+  padding-top: 35px;
+  padding-bottom: 25px;
+}
+
+.services {
+  padding-top: 25px;
+  padding-bottom: 40px;
+}
+
+  
 
   .intro-grid,
   .section-heading {
     gap: 20px;
   }
 
+  
+
   .service-grid {
     grid-template-columns: 1fr;
   }
 
-  .why-inner {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
+.why-section {
+  padding: 40px 0;
+}
+  
+.why-inner {
+  padding: 0;
+  width: 86%;
+}
 
-  .cta-section {
-    padding-top: 50px;
-    padding-bottom: 50px;
-  }
+.cta-section {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+  .intro h2,
+.services h2,
+.why-copy h2,
+.cta-panel h2 {
+  font-size: 38px;
+  letter-spacing: -1.8px;
+}
 
   .site-footer {
     grid-template-columns: 1fr;
