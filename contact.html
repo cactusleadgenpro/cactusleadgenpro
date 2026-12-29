@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,45 +11,186 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <style>
-    /* Contact page spacing and readability */
+    /* CONTACT PAGE */
     .contact-page {
       width: 100%;
       overflow: hidden;
     }
 
-    .contact-hero {
-      padding-left: max(6%, calc((100% - 1200px) / 2));
-      padding-right: max(6%, calc((100% - 1200px) / 2));
+    /* Navigation matching index.html */
+    .contact-page .hero-navigation {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      width: 100%;
+      padding: 15px var(--page-margin);
+      min-height: 115px;
+      background: #151a17;
+      border-bottom: 1px solid #ffffff12;
     }
 
+    .contact-page .hero-navigation .brand {
+      flex: 0 1 260px;
+    }
+
+    .contact-page .hero-navigation .brand-logo {
+      width: 220px;
+      height: 104px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .contact-page .hero-navigation .navigation {
+      display: flex;
+    }
+
+    .contact-page .hero-navigation .menu-button {
+      display: none;
+    }
+
+    /* Contact introduction */
+    .contact-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 75px var(--page-margin) 80px;
+      background: linear-gradient(125deg, #252c28, #111613);
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .contact-hero h1 {
+      font: 800 clamp(44px, 5vw, 65px)/1.1 var(--display);
+      letter-spacing: -3px;
+      margin: 22px 0;
+    }
+
+    .contact-hero h1 span {
+      color: var(--green);
+    }
+
+    .contact-hero > p {
+      max-width: 530px;
+      color: #b5bdb8;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* Contact content layout */
     .contact-layout {
-      width: min(1200px, 88%);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 0;
-      padding-right: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 9%;
+      align-items: start;
+      padding-top: 80px;
+      padding-bottom: 90px;
+    }
+
+    .contact-aside h2 {
+      font: 800 clamp(34px, 4vw, 48px)/1.15 var(--display);
+      letter-spacing: -2px;
+      margin: 25px 0 20px;
+    }
+
+    .contact-aside h2 span {
+      color: var(--green);
+    }
+
+    .contact-aside > p {
+      max-width: 420px;
+      color: #a6b0a8;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .contact-aside-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-top: 35px;
+      padding-top: 22px;
+      border-top: 1px solid #3b443e;
+    }
+
+    .contact-aside-note > span {
+      color: var(--green);
+      font-size: 25px;
+    }
+
+    .contact-aside-note strong,
+    .contact-aside-note small {
+      display: block;
+    }
+
+    .contact-aside-note strong {
+      font-size: 11px;
+    }
+
+    .contact-aside-note small {
+      margin-top: 7px;
+      color: #9da8a0;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* Contact form */
+    .form-card {
+      background: #1d2320;
+      border: 1px solid #39413b;
+      padding: 35px 38px;
+    }
+
+    .form-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3b443e;
+      padding-bottom: 18px;
+      margin-bottom: 23px;
+    }
+
+    .form-heading h2 {
+      font: 800 22px var(--display);
+      margin: 10px 0 0;
+    }
+
+    .form-mark {
+      color: var(--green);
+      font-size: 27px;
     }
 
     .form-card form label {
       display: block;
       margin-top: 18px;
       margin-bottom: 8px;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 600;
       line-height: 1.5;
+      color: #f4f6f4;
+    }
+
+    .form-card form label span {
+      color: var(--green);
     }
 
     .form-card form input,
     .form-card form textarea {
+      display: block;
       width: 100%;
       box-sizing: border-box;
-      font-family: inherit;
-      font-size: 15px;
+      padding: 14px;
+      background: #121614;
+      border: 1px solid #3a433d;
+      color: #f3f6f3;
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+      border-radius: 0;
     }
 
     .form-card form input {
@@ -60,28 +202,155 @@
       resize: vertical;
     }
 
-    .form-card form label span {
-      color: #d97855;
+    .form-card form input:focus,
+    .form-card form textarea:focus {
+      border-color: var(--green);
     }
 
-    @media (max-width: 760px) {
+    .form-card form input::placeholder,
+    .form-card form textarea::placeholder {
+      color: #68746b;
+    }
+
+    /* Submit button spacing */
+    .form-card .submit-button {
+      display: inline-flex;
+      margin-top: 28px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .form-card .submit-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    /* Privacy note */
+    .form-card .form-status {
+      margin: 17px 0 0;
+      color: #aeb8b1;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .form-card .form-status.success {
+      color: var(--green);
+    }
+
+    .form-card .form-status.error {
+      color: #ff8c8c;
+    }
+
+    /* Mobile and tablet */
+    @media (max-width: 900px) {
+      .contact-page .hero-navigation {
+        padding: 10px 6%;
+      }
+
+      .contact-page .hero-navigation .brand {
+        flex-basis: 220px;
+      }
+
+      .contact-page .hero-navigation .brand-logo {
+        width: 190px;
+        height: 90px;
+      }
+
+      .contact-page .hero-navigation .menu-button {
+        display: block;
+      }
+
+      .contact-page .hero-navigation .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: auto;
+        width: min(280px, 85vw);
+        margin-top: 12px;
+        padding: 15px;
+        background: #171d19;
+        border: 1px solid #424b44;
+        box-shadow: 0 15px 35px #0008;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        z-index: 50;
+      }
+
+      .contact-page .hero-navigation .navigation.open {
+        display: flex;
+      }
+
+      .contact-page .hero-navigation .navigation > a {
+        padding: 13px 14px;
+      }
+
+      .contact-page .hero-navigation .navigation > a.nav-quote {
+        margin: 7px 0 0;
+        text-align: center;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contact-page .hero-navigation {
+        padding: 10px 22px;
+      }
+
+      .contact-page .hero-navigation .brand {
+        flex-basis: 180px;
+      }
+
+      .contact-page .hero-navigation .brand-logo {
+        width: 165px;
+        height: 78px;
+      }
+
       .contact-hero {
-        padding-left: 6%;
-        padding-right: 6%;
+        padding: 60px 22px 65px;
+      }
+
+      .contact-hero h1 {
+        font-size: 46px;
       }
 
       .contact-layout {
-        width: 88%;
+        width: 100%;
+        padding: 60px 22px 75px;
+        gap: 35px;
+      }
+
+      .form-card {
+        padding: 28px 22px;
+      }
+
+      .form-card .form-status {
+        font-size: 12px;
       }
     }
 
-    @media (max-width: 440px) {
-      .contact-layout {
-        width: 90%;
+    @media (max-width: 480px) {
+      .contact-page .hero-navigation .brand {
+        flex-basis: 155px;
       }
 
-      .form-card form label {
-        font-size: 15px;
+      .contact-page .hero-navigation .brand-logo {
+        width: 150px;
+        height: 72px;
+      }
+
+      .form-card {
+        padding: 25px 17px;
+      }
+
+      .form-heading h2 {
+        font-size: 19px;
       }
     }
   </style>
@@ -89,37 +358,44 @@
 
 <body>
 
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Cactus LeadGen Pro home">
-      <img
-        class="brand-logo"
-        src="assets/images/logo.svg"
-        alt="Cactus LeadGen Pro logo"
-      >
-    </a>
-
-    <button
-      class="menu-button"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#why-us">Why Choose Us</a>
-      <a class="active" href="contact.html">Contact</a>
-      <a class="nav-cta" href="contact.html">FREE QUOTE <span>↗</span></a>
-    </nav>
-  </header>
-
   <main class="contact-page">
 
+    <!-- Navigation matching index.html -->
+    <section class="hero-navigation">
+
+      <a class="brand" href="index.html" aria-label="Cactus LeadGen Pro home">
+        <img
+          class="brand-logo"
+          src="assets/images/logo.svg"
+          alt="Cactus LeadGen Pro logo"
+        >
+      </a>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav class="navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#why-us">Why Choose Us</a>
+        <a class="current" href="contact.html">Contact</a>
+        <a class="nav-quote" href="contact.html">FREE QUOTE <span>↗</span></a>
+      </nav>
+
+    </section>
+
+    <!-- Contact introduction -->
     <section class="contact-hero">
-      <div class="section-kicker light-kicker">LET’S START A CONVERSATION</div>
+
+      <div class="section-kicker light-kicker">
+        LET’S START A CONVERSATION
+      </div>
 
       <h1>
         Tell us what<br>
@@ -130,11 +406,14 @@
         Share a little about what your business needs. We’ll be in touch to
         discuss how we can help and provide a free quote.
       </p>
+
     </section>
 
+    <!-- Contact content -->
     <section class="contact-layout section-wrap">
 
       <div class="contact-aside">
+
         <div class="section-kicker">YOUR NEXT STEP</div>
 
         <h2>
@@ -155,6 +434,7 @@
             <small>Just a straightforward conversation about your needs.</small>
           </div>
         </div>
+
       </div>
 
       <div class="form-card">
@@ -227,11 +507,14 @@
           </p>
 
         </form>
+
       </div>
 
     </section>
+
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
 
     <a class="brand footer-brand" href="index.html" aria-label="Cactus LeadGen Pro home">
@@ -246,6 +529,8 @@
 
     <div class="footer-links">
       <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#why-us">Why Choose Us</a>
       <a href="contact.html">Contact</a>
     </div>
 
