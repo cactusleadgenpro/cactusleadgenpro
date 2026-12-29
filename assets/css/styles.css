@@ -1759,3 +1759,11 @@ form textarea {
     font-size: 35px;
   }
 }
+
+
+/* HIDE HERO IMAGE ON TABLET AND ALL MOBILE DEVICES */
+@media (max-width: 1050px) {
+  .hero-visual {
+    display: none !important;
+  }
+}
