@@ -1,17 +1,30 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+  // =====================================
+  // EMAILJS CONFIGURATION
+  // =====================================
+
+  const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+  const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+  const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
   // AUTOMATIC COPYRIGHT YEAR
   const year = document.getElementById("year");
+
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
+  // =====================================
   // MOBILE MENU TOGGLE
+  // =====================================
+
   const menu = document.querySelector(".menu-button");
   const nav = document.querySelector(".navigation");
 
   if (menu && nav) {
+
     menu.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
 
@@ -26,21 +39,29 @@ document.addEventListener("DOMContentLoaded", () => {
         menu.textContent = "☰";
       });
     });
+
   }
 
-  // CONTACT FORM SUBMISSION
+  // =====================================
+  // CONTACT FORM - EMAILJS
+  // =====================================
+
   const form = document.getElementById("contact-form");
+
   if (!form) return;
 
   const status = document.getElementById("form-status");
+  const button = form.querySelector('button[type="submit"]');
+
+  if (!button || !status) return;
 
   form.addEventListener("submit", async event => {
+
     event.preventDefault();
 
-    const button = form.querySelector('button[type="submit"]');
-    if (!button || !status) return;
+    if (!form.reportValidity()) return;
 
-    const original = button.innerHTML;
+    const originalButton = button.innerHTML;
 
     button.disabled = true;
     button.textContent = "SENDING...";
@@ -49,39 +70,41 @@ document.addEventListener("DOMContentLoaded", () => {
     status.textContent = "Sending your inquiry...";
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(
-          Object.fromEntries(new FormData(form).entries())
-        )
-      });
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || "Unable to send your inquiry."
-        );
+      if (!window.emailjs) {
+        throw new Error("Email service is unavailable. Please refresh and try again.");
       }
+
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        form,
+        {
+          publicKey: EMAILJS_PUBLIC_KEY
+        }
+      );
 
       form.reset();
 
       status.className = "form-status success";
       status.textContent =
-        "Thank you! Your inquiry has been sent. We'll be in touch soon.";
+        "Thank you! Your inquiry has been sent successfully. We'll be in touch soon.";
 
     } catch (error) {
+
+      console.error("EmailJS submission error:", error);
+
       status.className = "form-status error";
       status.textContent =
-        error.message || "Something went wrong. Please try again.";
+        "Sorry, we couldn't send your inquiry. Please try again or contact us directly.";
 
     } finally {
+
       button.disabled = false;
-      button.innerHTML = original;
+      button.innerHTML = originalButton;
+
     }
+
   });
 
 });
