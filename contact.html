@@ -5,60 +5,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contact Cactus LeadGen Pro for a free quote on appointment setting, lead generation, customer service, and sales support.">
   <meta name="theme-color" content="#102d22">
+
   <title>Contact Us | Cactus LeadGen Pro</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/styles.css">
+
+  <style>
+    /* Contact page spacing and readability */
+    .contact-page {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .contact-hero {
+      padding-left: max(6%, calc((100% - 1200px) / 2));
+      padding-right: max(6%, calc((100% - 1200px) / 2));
+    }
+
+    .contact-layout {
+      width: min(1200px, 88%);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .form-card form label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .form-card form input,
+    .form-card form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .form-card form input {
+      min-height: 48px;
+    }
+
+    .form-card form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-card form label span {
+      color: #d97855;
+    }
+
+    @media (max-width: 760px) {
+      .contact-hero {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      .contact-layout {
+        width: 88%;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .contact-layout {
+        width: 90%;
+      }
+
+      .form-card form label {
+        font-size: 15px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Cactus LeadGen Pro home">
-      <img class="brand-logo" src="assets/images/logo.svg" alt="Cactus LeadGen Pro logo">
-      <!--<span class="brand-name">Cactus <strong>LeadGen Pro</strong></span>-->
+      <img
+        class="brand-logo"
+        src="assets/images/logo.svg"
+        alt="Cactus LeadGen Pro logo"
+      >
     </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
     <nav class="nav">
-      <a href="index.html">Home</a><a href="index.html#services">Services</a><a href="index.html#why-us">Why Choose Us</a><a class="active" href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#why-us">Why Choose Us</a>
+      <a class="active" href="contact.html">Contact</a>
       <a class="nav-cta" href="contact.html">FREE QUOTE <span>↗</span></a>
     </nav>
   </header>
+
   <main class="contact-page">
+
     <section class="contact-hero">
       <div class="section-kicker light-kicker">LET’S START A CONVERSATION</div>
-      <h1>Tell us what<br><span>you’re building.</span></h1>
-      <p>Share a little about what your business needs. We’ll be in touch to discuss how we can help and provide a free quote.</p>
+
+      <h1>
+        Tell us what<br>
+        <span>you’re building.</span>
+      </h1>
+
+      <p>
+        Share a little about what your business needs. We’ll be in touch to
+        discuss how we can help and provide a free quote.
+      </p>
     </section>
+
     <section class="contact-layout section-wrap">
+
       <div class="contact-aside">
         <div class="section-kicker">YOUR NEXT STEP</div>
-        <h2>A better way<br>to <span>move forward.</span></h2>
-        <p>No pricing lists or one-size-fits-all packages. We’ll learn about your goals first, then discuss a solution that makes sense for your business.</p>
-        <div class="contact-aside-note"><span>✳</span><div><strong>Free quote. No obligation.</strong><small>Just a straightforward conversation about your needs.</small></div></div>
+
+        <h2>
+          A better way<br>
+          to <span>move forward.</span>
+        </h2>
+
+        <p>
+          No pricing lists or one-size-fits-all packages. We’ll learn about
+          your goals first, then discuss a solution that makes sense for
+          your business.
+        </p>
+
+        <div class="contact-aside-note">
+          <span>✳</span>
+          <div>
+            <strong>Free quote. No obligation.</strong>
+            <small>Just a straightforward conversation about your needs.</small>
+          </div>
+        </div>
       </div>
+
       <div class="form-card">
-        <div class="form-heading"><div><div class="section-kicker">CONTACT FORM</div><h2>Request your free quote</h2></div><span class="form-mark">✳</span></div>
+
+        <div class="form-heading">
+          <div>
+            <div class="section-kicker">CONTACT FORM</div>
+            <h2>Request your free quote</h2>
+          </div>
+
+          <span class="form-mark">✳</span>
+        </div>
+
         <form id="contact-form">
+
           <label for="name">Name <span>*</span></label>
-          <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
-          <label for="phone">Phone number <span>*</span></label>
-          <input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" required>
-          <label for="email">Email address <span>*</span></label>
-          <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Your full name"
+            autocomplete="name"
+            required
+          >
+
+          <label for="company">Company Name</label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            placeholder="Your company name"
+            autocomplete="organization"
+          >
+
+          <label for="phone">Phone Number <span>*</span></label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="Your phone number"
+            autocomplete="tel"
+            required
+          >
+
+          <label for="email">Email Address <span>*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@company.com"
+            autocomplete="email"
+            required
+          >
+
           <label for="message">Message <span>*</span></label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell us which service you're interested in and what you're looking to achieve..." required></textarea>
-          <button class="button button-primary submit-button" type="submit">SEND INQUIRY <span>→</span></button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite">Your information will only be used to respond to your inquiry.</p>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Tell us which service you're interested in and what you're looking to achieve..."
+            required
+          ></textarea>
+
+          <button class="button button-primary submit-button" type="submit">
+            SEND INQUIRY <span>→</span>
+          </button>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite">
+            Your information will only be used to respond to your inquiry.
+          </p>
+
         </form>
       </div>
+
     </section>
   </main>
+
   <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="assets/images/logo.svg" alt=""><span class="brand-name">Cactus <strong>LeadGen Pro</strong></span></a>
+
+    <a class="brand footer-brand" href="index.html" aria-label="Cactus LeadGen Pro home">
+      <img
+        class="brand-logo"
+        src="assets/images/logo.svg"
+        alt="Cactus LeadGen Pro logo"
+      >
+    </a>
+
     <p>Better conversations. Stronger connections.</p>
-    <div class="footer-links"><a href="index.html">Home</a><a href="contact.html">Contact</a></div>
-    <small>© <span id="year"></span> Cactus LeadGen Pro. All rights reserved.</small>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <small>
+      © <span id="year"></span> Cactus LeadGen Pro. All rights reserved.
+    </small>
+
   </footer>
+
   <script src="assets/js/main.js"></script>
+
 </body>
 </html>
